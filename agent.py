@@ -207,7 +207,7 @@ def llm_agent(
 
     model = os.getenv(
         "OPENAI_MODEL",
-        "gpt-5.6-luna"
+        "gpt-6-luna"
     )
 
     countries = countries or []

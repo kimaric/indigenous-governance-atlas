@@ -11,10 +11,6 @@ st.set_page_config(
     layout="wide"
 )
 
-    except Exception as exc:
-        print(str(exc))
-        st.sidebar.error("Model check failed.")
-
 ui_language = st.sidebar.radio(
     "Interface language / UI 언어",
     ["English", "한국어"]

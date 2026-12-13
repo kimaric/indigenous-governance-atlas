@@ -176,11 +176,11 @@ if st.button(
                 )
 
         except Exception as exc:
-    st.error(f"Research failed: {type(exc).__name__}")
-    st.write("Detailed error:")
-    st.write(str(exc))
-    st.write("Status code:", getattr(exc, "status_code", None))
-    st.write("Error body:", getattr(exc, "body", None))
+            st.error(f"Research failed: {type(exc).__name__}")
+            st.write("Detailed error:")
+            st.write(str(exc))
+            st.write("Status code:", getattr(exc, "status_code", None))
+            st.write("Error body:", getattr(exc, "body", None))
 
 # Display research results
 if "result" in st.session_state:

@@ -572,6 +572,7 @@ def llm_agent(
 
     partial = client.chat.completions.create(
         model=model,
+        reasoning_effort="none",
         messages=[
             {
                 "role": "system",

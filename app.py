@@ -20,8 +20,12 @@ st.set_page_config(
 # LANGUAGE SELECTION
 # ==========================================
 
+
+if "language" not in st.session_state:
+    st.session_state.language = "English"
+
 language = st.sidebar.radio(
-    "Language / 언어",
+    "언어" if st.session_state.language == "한국어" else "Language",
     ["English", "한국어"],
     key="language"
 )

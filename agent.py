@@ -207,7 +207,7 @@ def llm_agent(
 
     model = os.getenv(
         "OPENAI_MODEL",
-        "gpt-4.1-mini"
+        "gpt-6-luna"
     )
 
     countries = countries or []
@@ -429,7 +429,8 @@ def llm_agent(
             model=model,
             messages=messages,
             tools=tools,
-            tool_choice="auto"
+            tool_choice="auto",
+            reasoning_effort="none"
         )
 
         msg = response.choices[0].message

@@ -154,8 +154,8 @@ if st.button(
             f"Question: {question}"
         )
 
+        
         try:
-
             with st.status(
                 "Conducting research...",
                 expanded=True
@@ -175,9 +175,9 @@ if st.button(
                     state="complete"
                 )
 
-except Exception as exc:
-    st.error(f"Research failed: {type(exc).__name__}")
-    print(str(exc))
+        except Exception as exc:
+            st.error(f"Research failed: {type(exc).__name__}")
+            print(str(exc))
 
 # Display research results
 if "result" in st.session_state:

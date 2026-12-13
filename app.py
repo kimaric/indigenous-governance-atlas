@@ -175,13 +175,9 @@ if st.button(
                     state="complete"
                 )
 
-        except Exception as exc:
-
-            st.error(
-                f"Research failed: "
-                f"{type(exc).__name__}"
-            )
-
+except Exception as exc:
+    st.error(f"Research failed: {type(exc).__name__}")
+    print(str(exc))
 
 # Display research results
 if "result" in st.session_state:

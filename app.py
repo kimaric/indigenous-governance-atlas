@@ -11,18 +11,6 @@ st.set_page_config(
     layout="wide"
 )
 
-from openai import OpenAI
-
-if st.sidebar.button("Check available models"):
-    try:
-        client = OpenAI()
-        models = client.models.list()
-
-        for model in sorted(models.data, key=lambda m: m.id):
-            print(model.id)
-
-        st.sidebar.success("Check Streamlit logs.")
-
     except Exception as exc:
         print(str(exc))
         st.sidebar.error("Model check failed.")

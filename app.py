@@ -5,10 +5,27 @@ from agent import load_database, llm_agent
 from research_tools import list_countries
 
 st.set_page_config(
+    
     page_title="Indigenous Governance Atlas",
     page_icon="🌏",
     layout="wide"
 )
+
+from openai import OpenAI
+
+if st.sidebar.button("Check available models"):
+    try:
+        client = OpenAI()
+        models = client.models.list()
+
+        for model in sorted(models.data, key=lambda m: m.id):
+            print(model.id)
+
+        st.sidebar.success("Check Streamlit logs.")
+
+    except Exception as exc:
+        print(str(exc))
+        st.sidebar.error("Model check failed.")
 
 ui_language = st.sidebar.radio(
     "Interface language / UI 언어",
